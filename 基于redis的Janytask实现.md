@@ -20,14 +20,72 @@ _3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_
 ```
 <beans xmlns="http://www.springframework.org/schema/beans"  
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
-       xmlns:context="http://www.springframework.org/schema/context"  
        xmlns:janytask="http://www.mzhong.cn/schema/janytask"  
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd  
-            http://www.mzhong.cn/schema/janytask http://www.mzhong.cn/schema/janytask.xsd  
-            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">  
+            http://www.mzhong.cn/schema/janytask http://www.mzhong.cn/schema/janytask.xsd">  
     <janytask:application basePackage="cn.mzhong">  
-        <janytask:provider-redis host="mzhong.cn" port="6379"/>  
-        <janytask:conf-queue idleInterval="5000"/>  
+        <janytask:provider-redis host="localhost" port="6379" ……/>  
     </janytask:application>  
+</beans>
+```
+## 指定jedisPoolConfig-ref
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:janytask="http://www.mzhong.cn/schema/janytask"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+            http://www.mzhong.cn/schema/janytask http://www.mzhong.cn/schema/janytask.xsd">
+    <bean id="jedisPoolConfig" class="redis.clients.jedis.JedisPoolConfig">
+        <property name="maxTotal" value="1000"/>
+        <property name="maxIdle" value="50"/>
+    </bean>
+    <janytask:application basePackage="cn.mzhong">
+        <janytask:provider-redis host="localhost" port="6379" jedisPoolConfig-ref="jedisPoolConfig"/>
+    </janytask:application>
+</beans>
+```
+## 指定jedisPool-ref
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:janytask="http://www.mzhong.cn/schema/janytask"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+            http://www.mzhong.cn/schema/janytask http://www.mzhong.cn/schema/janytask.xsd">
+    <bean id="jedisPool" class="redis.clients.jedis.JedisPool">
+        <constructor-arg value="localhost"/>
+        <constructor-arg value="6379"/>
+    </bean>
+    <janytask:application basePackage="cn.mzhong">
+        <janytask:provider-redis jedisPool-ref="jedisPool"/>
+    </janytask:application>
+</beans>
+```
+## 指定connectionFactory-ref
+此种方式一般用于与Spring内部共享连接池。
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:janytask="http://www.mzhong.cn/schema/janytask"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+            http://www.mzhong.cn/schema/janytask http://www.mzhong.cn/schema/janytask.xsd">
+    <!-- redis 连接池 -->
+    <bean id="jedisPoolConfig" class="redis.clients.jedis.JedisPoolConfig">
+        <property name="maxTotal" value="1000" />
+        <property name="maxIdle" value="50" />
+    </bean>
+
+    <!-- redis 连接工厂 -->
+    <bean id="redisConnectionFactory" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
+        <property name="hostName" value="localhost"/>
+        <property name="port" value="6379"/>
+        <property name="poolConfig" ref="jedisPoolConfig"/>
+    </bean>
+
+    <janytask:application>
+        <janytask:provider-redis connectionFactory-ref="redisConnectionFactory"/>
+    </janytask:application>
 </beans>
 ```
