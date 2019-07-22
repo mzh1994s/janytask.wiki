@@ -16,7 +16,7 @@
 _1. 指定host、port、timeout、password、database和jedisPoolConfig-ref（jedisPoolConfig-ref可以不指定，不指定将会使用内部创建默认配置）。_  
 _2. 指定jedisPool-ref（如果配置此项，1项将失效）。_  
 _3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_  
-## host+port+……  
+### host+port+……  
 ```
 <beans xmlns="http://www.springframework.org/schema/beans"  
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
@@ -28,7 +28,7 @@ _3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_
     </janytask:application>  
 </beans>
 ```
-## 指定jedisPoolConfig-ref
+### 指定jedisPoolConfig-ref
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -45,7 +45,7 @@ _3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_
     </janytask:application>
 </beans>
 ```
-## 指定jedisPool-ref
+### 指定jedisPool-ref
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -62,7 +62,7 @@ _3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_
     </janytask:application>
 </beans>
 ```
-## 指定connectionFactory-ref
+### 指定connectionFactory-ref
 此种方式一般用于与Spring内部共享连接池。
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -87,5 +87,6 @@ _3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_
     <janytask:application>
         <janytask:provider-redis connectionFactory-ref="redisConnectionFactory"/>
     </janytask:application>
+
 </beans>
 ```
