@@ -5,6 +5,11 @@
 <tr><td>port</td><td>int</td><td>Redis服务器的端口</td><td>6379</td></tr>
 <tr><td>password</td><td>string</td><td>Redis服务器的密码</td><td>无</td></tr>
 <tr><td>database</td><td>int</td><td>Redis服务器使用的数据库，一般情况下0-15</td><td>0</td></tr>
+<tr><td>timeout</td><td>long</td><td>Redis服务器连接超时时间</td><td>0</td></tr>
+<tr><td>jedisPoolConfig-ref</td><td>bean</td><td>JedisPoolConfig的引用</td><td>无</td></tr>
+<tr><td>jedisPool-ref</td><td>bean</td><td>JedisPool的引用</td><td>无</td></tr>
+<tr><td>connectionFactory-ref</td><td>bean</td><td>ConnectionFactory的引用</td><td>无</td></tr>
+<tr><td>rootPath</td><td>string</td><td>可以理解为Redis的key前缀</td><td>janytask</td></tr>
 </table>
 
 ## 使用Redis作为提供商，需要提供Redis基本配置。以下是Redis配置方式
