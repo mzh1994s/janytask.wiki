@@ -17,7 +17,16 @@ _1. 指定host、port、timeout、password、database和jedisPoolConfig-ref（je
 _2. 指定jedisPool-ref（如果配置此项，1项将失效）。_  
 _3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_  
 ## host+port+……  
-`<janytask:application basePackage="cn.mzhong">  
-    <janytask:provider-redis host="mzhong.cn" port="6379"/>  
-    <janytask:conf-queue idleInterval="5000"/>  
-</janytask:application>`
+<?xml version="1.0" encoding="UTF-8"?>  
+<beans xmlns="http://www.springframework.org/schema/beans"  
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
+       xmlns:context="http://www.springframework.org/schema/context"  
+       xmlns:janytask="http://www.mzhong.cn/schema/janytask"  
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd  
+            http://www.mzhong.cn/schema/janytask http://www.mzhong.cn/schema/janytask.xsd  
+            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">  
+    <janytask:application basePackage="cn.mzhong">  
+        <janytask:provider-redis host="mzhong.cn" port="6379"/>  
+        <janytask:conf-queue idleInterval="5000"/>  
+    </janytask:application>  
+</beans>
