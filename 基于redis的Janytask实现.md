@@ -12,11 +12,11 @@
 <tr><td>rootPath</td><td>string</td><td>可以理解为Redis的key前缀</td><td>janytask</td></tr>
 </table>
 
-## 使用Redis作为提供商，需要提供Redis基本配置。以下是Redis配置方式
-_1. 指定host、port、timeout、password、database和jedisPoolConfig-ref（jedisPoolConfig-ref可以不指定，不指定将会使用内部创建默认配置）。_
-_2. 指定jedisPool-ref（如果配置此项，1项将失效）。_
-_3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_
-## host+port+……
+## 使用Redis作为提供商，需要提供Redis基本配置。有以下三种配置方式。<br>
+_1. 指定host、port、timeout、password、database和jedisPoolConfig-ref（jedisPoolConfig-ref可以不指定，不指定将会使用内部创建默认配置）。_<br>
+_2. 指定jedisPool-ref（如果配置此项，1项将失效）。_<br>
+_3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_<br>
+## host+port+……<br>
 `<janytask:application basePackage="cn.mzhong">
     <janytask:provider-redis host="mzhong.cn" port="6379"/>
     <janytask:conf-queue idleInterval="5000"/>
