@@ -17,7 +17,7 @@ _1. 指定host、port、timeout、password、database和jedisPoolConfig-ref（je
 _2. 指定jedisPool-ref（如果配置此项，1项将失效）。_  
 _3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_  
 ## host+port+……  
-<xmp>
+<pre>
 <?xml version="1.0" encoding="UTF-8"?>  
 <beans xmlns="http://www.springframework.org/schema/beans"  
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
@@ -31,4 +31,4 @@ _3. 指定connectionFactory-ref（如果配置此项，1、2项将失效）。_
         <janytask:conf-queue idleInterval="5000"/>  
     </janytask:application>  
 </beans>
-</xmp>
+</pre>
